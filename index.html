@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d18">
+    <meta name="description" content="Check your internet connection with a quick browser-based speed test.">
+    <title>Signal — Internet speed test</title>
+    <link rel="preconnect" href="https://speed.cloudflare.com">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Signal home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 12.2a16.8 16.8 0 0 1 22 0M9.3 16.8a10.2 10.2 0 0 1 13.4 0M13.5 21.3a3.8 3.8 0 0 1 5 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="16" cy="25.2" r="1.7" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>signal<span class="brand-dot">.</span></span>
+        </a>
+        <div class="secure-label"><span class="secure-dot"></span> Browser-based test</div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CONNECTION, IN REAL TIME</p>
+          <h1 id="page-title">How fast is your<br><span>internet, really?</span></h1>
+          <p class="intro-copy">A quick check of your connection's download, upload, and response time.</p>
+        </section>
+
+        <section class="test-panel" aria-label="Internet speed test">
+          <div class="test-main">
+            <div class="dial-wrap" aria-label="Current speed">
+              <div class="dial">
+                <div class="dial-inner">
+                  <span class="dial-caption" id="dial-caption">READY WHEN YOU ARE</span>
+                  <span class="dial-value" id="dial-value">—</span>
+                  <span class="dial-unit" id="dial-unit">Mbps</span>
+                </div>
+              </div>
+            </div>
+            <div class="test-status" aria-live="polite">
+              <span class="status-indicator" id="status-indicator"></span>
+              <span id="status-text">Ready to test</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+            <div class="action-row">
+              <button class="start-button" id="start-button" type="button">
+                <span id="button-label">Start speed test</span>
+                <svg id="button-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z" fill="currentColor"/></svg>
+              </button>
+              <button class="cancel-button" id="cancel-button" type="button" hidden>Cancel test</button>
+            </div>
+            <p class="test-note" id="test-note">Takes about 15 seconds. For the best result, pause downloads and streaming.</p>
+          </div>
+
+          <div class="results" aria-label="Test results">
+            <article class="result-card">
+              <div class="result-heading">
+                <span class="result-icon download-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Download</span>
+              </div>
+              <div class="result-reading"><span id="download-result">—</span><small>Mbps</small></div>
+              <p>Receiving data</p>
+            </article>
+            <article class="result-card">
+              <div class="result-heading">
+                <span class="result-icon upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 20V9m0 0 4 4m-4-4-4 4m-3-7v-2h14v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Upload</span>
+              </div>
+              <div class="result-reading"><span id="upload-result">—</span><small>Mbps</small></div>
+              <p>Sending data</p>
+            </article>
+            <article class="result-card">
+              <div class="result-heading">
+                <span class="result-icon ping-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Ping</span>
+              </div>
+              <div class="result-reading"><span id="ping-result">—</span><small>ms</small></div>
+              <p>Response time</p>
+            </article>
+          </div>
+          <div class="panel-footer">
+            <span><span class="footer-dot"></span> Powered by Cloudflare</span>
+            <span>Results vary with your device and network</span>
+          </div>
+        </section>
+
+        <section class="explainer" aria-label="About the test">
+          <div class="explainer-item">
+            <span class="explainer-number">01</span>
+            <div><h2>Download</h2><p>How quickly your device receives data. Higher is better for streaming and browsing.</p></div>
+          </div>
+          <div class="explainer-item">
+            <span class="explainer-number">02</span>
+            <div><h2>Upload</h2><p>How quickly your device sends data. Useful for video calls and sharing files.</p></div>
+          </div>
+          <div class="explainer-item">
+            <span class="explainer-number">03</span>
+            <div><h2>Ping</h2><p>How quickly a server responds. Lower is better for gaming and live calls.</p></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Made for a clearer connection.</span>
+        <span>Measurements are estimates from your browser.</span>
+      </footer>
+    </div>
+  </body>
+</html>
